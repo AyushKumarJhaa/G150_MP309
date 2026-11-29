@@ -1,0 +1,76 @@
+project:
+  group_id: G150
+  problem_id: MP309
+  target_column: handle_min
+  group_column: team
+  date_column: date
+  id_column: record_id
+
+data:
+  raw_train_path: data/raw/train.csv
+  raw_later_path: data/raw/later.csv
+  holdout_path: data/raw/holdout_features.csv
+  cleaned_train_path: data/processed/train_clean.csv
+  predictions_path: predictions/holdout_predictions.csv
+  findings_path: reports/findings.yaml
+
+cleaning:
+  leaking_columns:
+    - duration_from_phone_bill
+  unit_mixup:
+    column: queue_wait_sec
+    group_value: Team Gamma
+    factor: 60
+  sentinel:
+    column: hour
+    value: 9999
+    strategy: median
+  stuck_sensor:
+    column: previous_calls
+    start_date: "2026-02-28"
+    end_date: "2026-03-14"
+    strategy: median
+
+features:
+  numeric:
+    - queue_wait_sec
+    - agent_exp_months
+    - previous_calls
+    - issue_count
+    - hour
+    - caller_age
+  categorical:
+    - language
+    - team
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: mp309_helpline_call_length
+  registered_model_name: mp309_helpline_model
+
+training:
+  random_state: 42
+  val_fraction: 0.2
+  models:
+    - name: ridge
+      alpha: 1.0
+    - name: poly_ridge
+      degree: 2
+      alpha: 10.0
+    - name: random_forest
+      n_estimators: 200
+      max_depth: 10
+    - name: hist_gradient_boosting
+      max_iter: 200
+      learning_rate: 0.05
+      max_depth: 5
+
+monitoring:
+  psi_bins: 10
+  retrain_split_fraction: 0.7
+  promotion_improvement_threshold: 0.10
+
+serving:
+  model_path: models/model.joblib
+  host: 0.0.0.0
+  port: 8000

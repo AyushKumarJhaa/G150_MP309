@@ -1,0 +1,53 @@
+group_id: G150
+problem_id: MP309
+data_issues:
+  leaking_column:
+    present: true
+    column: duration_from_phone_bill
+  unit_mixup:
+    present: true
+    column: queue_wait_sec
+    group_value: Team Gamma
+    factor: 60
+  sentinel_value:
+    present: true
+    column: hour
+    value: 9999
+    count: 32
+  duplicate_rows:
+    present: false
+    count: null
+  stuck_sensor:
+    present: true
+    column: previous_calls
+    start_date: '2026-02-28'
+    end_date: '2026-03-14'
+  target_typos:
+    present: false
+    count: null
+  spelling_variants:
+    present: false
+    column: null
+    true_levels: null
+tracking:
+  experiment_name: mp309_helpline_call_length
+  best_run_id: 52cf13420c484946b4820de554f2fe1e
+  registered_model_name: mp309_helpline_model
+  champion_version: 2
+monitoring:
+  psi:
+    queue_wait_sec: 0.0374
+    agent_exp_months: 3.3694
+    previous_calls: 0.0575
+    issue_count: 0.0012
+    hour: 0.0187
+    caller_age: 0.0173
+  most_drifted_feature: agent_exp_months
+  mae_by_group:
+    Team Alpha: 0.6712
+    Team Beta: 3.5877
+    Team Gamma: 0.6621
+  worst_served_group: Team Beta
+  mae_v1_on_check: 1.8069
+  mae_v2_on_check: 1.5653
+  decision: promote
