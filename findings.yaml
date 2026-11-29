@@ -51,3 +51,5 @@ monitoring:
   mae_v1_on_check: 1.8069
   mae_v2_on_check: 1.5653
   decision: promote
+
+# Monitoring and retraining analysis by Nimish Jain (S24CSEU1751)
